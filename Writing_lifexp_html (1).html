@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><base href="https://d16ilfvy4mv02r.cloudfront.net/workspaces/YlNRd7LzLo2A615PMCuyiwmM9d9iemWn/eab01c8f-4ca2-41d6-ab0e-2971f4fb9510/files/">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Life XP — Turn Your Life Into an RPG</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+:root{
+  --bg:#080810;--bg2:#0f0f1e;--bg3:#14142a;
+  --gold:#c9a84c;--purple:#7c3aed;
+  --red:#ef4444;--green:#22c55e;
+  --text:#e2e8f0;--text2:#94a3b8;
+  --border:rgba(201,168,76,0.2);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+html,body{height:100%;overscroll-behavior:none;}
+body{background:var(--bg);color:var(--text);font-family:'Rajdhani',sans-serif;font-size:16px;min-height:100vh;overflow-x:hidden;}
+#particles{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;}
+
+/* ── TITLE ─────────────────────────────────────────── */
+#screen-title{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:10;background:radial-gradient(ellipse at center,#1a0a2e 0%,#080810 70%);padding:2rem;}
+.title-logo{font-family:'Cinzel',serif;font-size:clamp(2.8rem,10vw,7rem);font-weight:900;color:var(--gold);text-shadow:0 0 40px rgba(201,168,76,.9),0 0 80px rgba(201,168,76,.4);letter-spacing:.1em;animation:pglow 2.5s ease-in-out infinite;text-align:center;}
+.title-sub{font-family:'Cinzel',serif;font-size:clamp(.75rem,2vw,1rem);color:var(--text2);letter-spacing:.3em;margin:.5rem 0 3rem;text-transform:uppercase;text-align:center;}
+@keyframes pglow{0%,100%{text-shadow:0 0 40px rgba(201,168,76,.9),0 0 80px rgba(201,168,76,.4);}50%{text-shadow:0 0 60px #c9a84c,0 0 120px rgba(201,168,76,.7);}}
+
+/* ── CREATE ─────────────────────────────────────────── */
+#screen-create{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;padding:1.5rem 1rem;z-index:10;background:radial-gradient(ellipse at center,#1a0a2e 0%,#080810 70%);overflow-y:auto;}
+.create-title{font-family:'Cinzel',serif;font-size:clamp(1.4rem,4vw,2rem);color:var(--gold);margin-bottom:.4rem;text-align:center;}
+.create-sub{color:var(--text2);margin-bottom:1.5rem;text-align:center;letter-spacing:.2em;font-size:.8rem;}
+.input-group{width:100%;max-width:420px;margin-bottom:1.25rem;}
+.input-group label{font-family:'Cinzel',serif;font-size:.78rem;color:var(--gold);letter-spacing:.12em;display:block;margin-bottom:.4rem;}
+.input-group input{width:100%;background:var(--bg3);border:1px solid var(--border);color:var(--text);font-family:'Rajdhani',sans-serif;font-size:1.1rem;padding:.75rem 1rem;border-radius:6px;outline:none;transition:border-color .3s;}
+.input-group input:focus{border-color:var(--gold);}
+.class-label{font-family:'Cinzel',serif;font-size:.78rem;color:var(--gold);letter-spacing:.12em;margin-bottom:.8rem;max-width:680px;width:100%;}
+.class-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:.75rem;width:100%;max-width:680px;margin-bottom:1.75rem;}
+.class-card{background:var(--bg3);border:2px solid var(--border);border-radius:10px;padding:1.2rem .8rem;text-align:center;cursor:pointer;transition:all .25s;user-select:none;}
+.class-card:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:0 8px 24px rgba(201,168,76,.2);}
+.class-card.selected{border-color:var(--gold);background:rgba(201,168,76,.12);box-shadow:0 0 22px rgba(201,168,76,.35);}
+.class-icon{font-size:2.2rem;display:block;margin-bottom:.5rem;}
+.class-name{font-family:'Cinzel',serif;font-size:.82rem;color:var(--gold);font-weight:700;}
+.class-desc{font-size:.68rem;color:var(--text2);margin-top:.3rem;line-height:1.4;}
+
+/* ── BUTTONS ─────────────────────────────────────────── */
+.btn-primary{background:linear-gradient(135deg,#7c3aed,#c9a84c);border:none;color:#fff;font-family:'Cinzel',serif;font-size:.95rem;font-weight:700;letter-spacing:.12em;padding:.9rem 2.5rem;cursor:pointer;border-radius:6px;text-transform:uppercase;transition:all .25s;touch-action:manipulation;}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(124,58,237,.5);}
+.btn-primary:active{transform:translateY(0);}
+
+/* ── GAME LAYOUT ─────────────────────────────────────── */
+#screen-game{display:none;min-height:100vh;}
+.game-layout{display:grid;grid-template-columns:210px 1fr;grid-template-rows:60px 1fr;min-height:100vh;}
+
+/* TOPBAR */
+.topbar{grid-column:1/-1;background:var(--bg2);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 1.25rem;gap:1rem;position:sticky;top:0;z-index:100;height:60px;}
+.topbar-logo{font-family:'Cinzel',serif;font-size:1.1rem;font-weight:900;color:var(--gold);text-shadow:0 0 10px rgba(201,168,76,.5);white-space:nowrap;flex-shrink:0;}
+.topbar-xp{flex:1;display:flex;align-items:center;gap:.75rem;min-width:0;}
+.xp-bar-wrap{flex:1;max-width:260px;background:var(--bg3);border:1px solid var(--border);border-radius:100px;height:13px;overflow:hidden;flex-shrink:1;}
+.xp-bar-fill{height:100%;background:linear-gradient(90deg,#7c3aed,#c9a84c);border-radius:100px;transition:width .9s cubic-bezier(.4,0,.2,1);position:relative;overflow:hidden;}
+.xp-bar-fill::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent);animation:shimmer 2.5s linear infinite;}
+@keyframes shimmer{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.level-badge{background:linear-gradient(135deg,#7c3aed,#c9a84c);border-radius:50%;width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:.78rem;font-weight:700;color:#fff;flex-shrink:0;}
+.xp-label{font-size:.75rem;color:var(--text2);white-space:nowrap;}
+.topbar-streak{color:#ff6b35;font-weight:700;font-size:.88rem;white-space:nowrap;flex-shrink:0;}
+.topbar-right{display:flex;align-items:center;gap:.6rem;flex-shrink:0;}
+.player-name{font-family:'Cinzel',serif;font-size:.8rem;color:var(--text);}
+.btn-mute{background:none;border:1px solid var(--border);color:var(--text2);border-radius:6px;width:32px;height:32px;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;transition:all .2s;flex-shrink:0;}
+.btn-mute:hover{border-color:var(--gold);color:var(--gold);}
+
+/* SIDEBAR */
+.sidebar{background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;padding:1rem 0;position:sticky;top:60px;height:calc(100vh - 60px);overflow-y:auto;}
+.nav-item{display:flex;align-items:center;gap:.7rem;padding:.72rem 1.1rem;cursor:pointer;transition:all .2s;color:var(--text2);font-size:.9rem;font-weight:500;border-left:3px solid transparent;user-select:none;}
+.nav-item:hover{background:rgba(201,168,76,.05);color:var(--text);}
+.nav-item.active{background:rgba(201,168,76,.1);color:var(--gold);border-left-color:var(--gold);}
+.nav-icon{font-size:1.1rem;}
+
+/* MOBILE NAV */
+.mobile-nav{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--bg2);border-top:1px solid var(--border);z-index:100;padding-bottom:var(--safe-bottom);}
+.mobile-nav-inner{display:flex;}
+.mob-nav-item{flex:1;display:flex;flex-direction:column;align-items:center;padding:.55rem 0 .45rem;cursor:pointer;color:var(--text2);font-size:.6rem;gap:.18rem;transition:color .2s;user-select:none;border:none;background:none;font-family:'Rajdhani',sans-serif;letter-spacing:.04em;touch-action:manipulation;}
+.mob-nav-item.active{color:var(--gold);}
+.mob-nav-icon{font-size:1.3rem;line-height:1;}
+
+/* CONTENT */
+.main-content{padding:1.5rem;overflow-y:auto;max-height:calc(100vh - 60px);}
+.panel{display:none;}.panel.active{display:block;}
+.section-title{font-family:'Cinzel',serif;font-size:1.3rem;color:var(--gold);margin-bottom:1.25rem;display:flex;align-items:center;gap:.5rem;}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:1.25rem;}
+.card-title{font-family:'Cinzel',serif;font-size:.75rem;color:var(--gold);letter-spacing:.15em;text-transform:uppercase;margin-bottom:.9rem;display:flex;align-items:center;gap:.4rem;}
+
+/* DASH */
+.dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-bottom:1.25rem;}
+.avatar-container{display:flex;flex-direction:column;align-items:center;gap:.75rem;}
+.avatar-display{width:110px;height:110px;border:2px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:3.5rem;background:radial-gradient(circle,#1a0a2e,#080810);box-shadow:0 0 18px rgba(201,168,76,.3),inset 0 0 18px rgba(124,58,237,.2);}
+.avatar-class-badge{font-size:.7rem;color:var(--text2);letter-spacing:.08em;text-transform:uppercase;}
+.avatar-title{font-family:'Cinzel',serif;font-size:1rem;color:var(--gold);text-align:center;}
+.stat-list{display:flex;flex-direction:column;gap:.62rem;}
+.stat-row{display:grid;grid-template-columns:105px 1fr 34px;align-items:center;gap:.5rem;}
+.stat-name{font-size:.78rem;color:var(--text2);font-weight:500;}
+.stat-bar{background:var(--bg3);border-radius:100px;height:7px;overflow:hidden;}
+.stat-fill{height:100%;border-radius:100px;transition:width .8s ease;}
+.stat-value{font-size:.78rem;color:var(--text);font-weight:700;text-align:right;}
+.recent-activity{display:flex;flex-direction:column;gap:.35rem;}
+.activity-item{display:flex;align-items:center;gap:.65rem;padding:.4rem 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:.85rem;}
+.activity-xp{color:var(--gold);font-weight:700;margin-left:auto;white-space:nowrap;}
+
+/* QUESTS */
+.quest-tabs{display:flex;gap:.45rem;margin-bottom:1.25rem;flex-wrap:wrap;}
+.quest-tab{padding:.42rem 1.1rem;background:var(--bg3);border:1px solid var(--border);border-radius:6px;cursor:pointer;font-size:.85rem;font-weight:600;color:var(--text2);transition:all .2s;font-family:'Rajdhani',sans-serif;touch-action:manipulation;}
+.quest-tab.active{background:rgba(201,168,76,.15);border-color:var(--gold);color:var(--gold);}
+.quest-list{display:flex;flex-direction:column;gap:.65rem;}
+.quest-item{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:.85rem 1rem;display:flex;align-items:center;gap:.8rem;transition:all .2s;}
+.quest-item.completed{opacity:.42;}
+.quest-icon{font-size:1.35rem;flex-shrink:0;}
+.quest-info{flex:1;min-width:0;}
+.quest-name{font-weight:600;font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.quest-desc{font-size:.72rem;color:var(--text2);margin-top:.12rem;}
+.quest-xp{font-family:'Cinzel',serif;font-size:.78rem;color:var(--gold);white-space:nowrap;font-weight:700;flex-shrink:0;}
+.btn-complete{background:linear-gradient(135deg,#22c55e,#16a34a);border:none;color:#fff;font-family:'Rajdhani',sans-serif;font-size:.78rem;font-weight:700;padding:.38rem .85rem;border-radius:6px;cursor:pointer;white-space:nowrap;transition:all .2s;flex-shrink:0;touch-action:manipulation;}
+.btn-complete:hover{transform:scale(1.05);box-shadow:0 4px 14px rgba(34,197,94,.4);}
+.btn-complete:disabled{background:var(--bg3);color:var(--text2);cursor:default;transform:none;box-shadow:none;}
+.add-quest-btn{background:transparent;border:1px dashed var(--border);color:var(--text2);font-family:'Rajdhani',sans-serif;font-size:.88rem;padding:.7rem;border-radius:8px;cursor:pointer;width:100%;transition:all .2s;margin-top:.6rem;touch-action:manipulation;}
+.add-quest-btn:hover{border-color:var(--gold);color:var(--gold);}
+
+/* BOSS */
+.boss-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.2rem;}
+.boss-card{background:var(--bg2);border:1px solid rgba(239,68,68,.35);border-radius:8px;padding:1.25rem;position:relative;overflow:hidden;transition:border-color .2s;}
+.boss-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#ef4444,#dc2626);}
+.boss-card:hover{border-color:rgba(239,68,68,.6);}
+.boss-name{font-family:'Cinzel',serif;font-size:.95rem;color:#f87171;margin-bottom:.22rem;}
+.boss-hp-label{font-size:.7rem;color:var(--text2);margin-bottom:.45rem;}
+.boss-hp-bar{background:var(--bg3);border-radius:4px;height:20px;overflow:hidden;margin-bottom:.85rem;position:relative;}
+.boss-hp-fill{height:100%;background:linear-gradient(90deg,#7f1d1d,#ef4444);transition:width .8s ease;}
+.boss-hp-text{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;color:#fff;z-index:2;}
+.btn-attack{background:linear-gradient(135deg,#ef4444,#dc2626);border:none;color:#fff;font-family:'Rajdhani',sans-serif;font-size:.8rem;font-weight:700;padding:.4rem .85rem;border-radius:6px;cursor:pointer;transition:all .2s;touch-action:manipulation;}
+.btn-attack:hover{transform:scale(1.05);box-shadow:0 4px 14px rgba(239,68,68,.4);}
+.boss-defeated{text-align:center;padding:.75rem;color:var(--green);font-family:'Cinzel',serif;font-size:.9rem;}
+
+/* INVENTORY */
+.inv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:.9rem;}
+.inv-item{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:1.1rem .85rem;text-align:center;position:relative;transition:all .2s;}
+.inv-item.locked{opacity:.42;filter:grayscale(.7);}
+.inv-item.unlocked{border-color:rgba(34,197,94,.4);}
+.inv-item.can-unlock{border-color:rgba(201,168,76,.5);opacity:1;filter:none;animation:pulse-border 2s infinite;}
+@keyframes pulse-border{0%,100%{box-shadow:0 0 0 0 rgba(201,168,76,.3)}50%{box-shadow:0 0 0 4px rgba(201,168,76,.15)}}
+.inv-icon{font-size:1.9rem;display:block;margin-bottom:.4rem;}
+.inv-name{font-weight:600;font-size:.85rem;}
+.inv-cost{font-size:.7rem;color:var(--gold);margin-top:.22rem;font-family:'Cinzel',serif;}
+.inv-lock{position:absolute;top:.45rem;right:.45rem;font-size:.82rem;}
+
+/* ACHIEVE */
+.achieve-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:.9rem;}
+.achieve-item{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:.9rem;display:flex;align-items:center;gap:.65rem;}
+.achieve-item.earned{border-color:rgba(201,168,76,.45);box-shadow:0 0 10px rgba(201,168,76,.1);}
+.achieve-icon{font-size:1.4rem;flex-shrink:0;}
+.achieve-name{font-weight:700;font-size:.85rem;}
+.achieve-desc{font-size:.68rem;color:var(--text2);}
+
+/* NOTIFICATION */
+#notification{position:fixed;top:70px;right:16px;background:var(--bg2);border:1px solid var(--gold);border-left:4px solid var(--gold);border-radius:8px;padding:.8rem 1.2rem;min-width:220px;max-width:90vw;z-index:500;transform:translateX(120%);transition:transform .35s cubic-bezier(.4,0,.2,1);box-shadow:0 6px 28px rgba(0,0,0,.5);}
+#notification.show{transform:translateX(0);}
+.notif-title{font-family:'Cinzel',serif;font-size:.82rem;color:var(--gold);margin-bottom:.2rem;}
+.notif-body{font-size:.82rem;color:var(--text);}
+
+/* LEVEL UP */
+#levelup-overlay{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:600;display:none;align-items:center;justify-content:center;flex-direction:column;padding:2rem;}
+#levelup-overlay.show{display:flex;}
+.levelup-box{text-align:center;animation:lvlpop .5s cubic-bezier(.175,.885,.32,1.275);}
+@keyframes lvlpop{0%{transform:scale(.3);opacity:0}100%{transform:scale(1);opacity:1}}
+.levelup-title{font-family:'Cinzel',serif;font-size:clamp(2rem,8vw,3.5rem);color:var(--gold);text-shadow:0 0 40px rgba(201,168,76,.9);margin-bottom:.4rem;}
+.levelup-level{font-family:'Cinzel',serif;font-size:clamp(1rem,3vw,1.3rem);color:var(--text);margin-bottom:1.5rem;}
+
+/* CONFIRM MODAL */
+#modal-confirm .modal{text-align:center;}
+.confirm-quest-icon{font-size:3.5rem;margin-bottom:.5rem;display:block;}
+.confirm-quest-name{font-family:'Cinzel',serif;font-size:1.1rem;color:var(--gold);margin-bottom:.5rem;}
+.confirm-reward-box{background:var(--bg3);border-radius:8px;padding:.85rem;margin:1rem 0;border:1px solid var(--border);}
+.confirm-reward-val{font-family:'Cinzel',serif;color:var(--gold);font-size:1rem;font-weight:700;}
+.confirm-honesty{font-size:.8rem;color:var(--text2);font-style:italic;margin-bottom:.5rem;}
+
+/* MODALS */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:300;display:none;align-items:center;justify-content:center;padding:1rem;}
+.modal-overlay.show{display:flex;}
+.modal{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:1.75rem;width:90%;max-width:390px;max-height:90vh;overflow-y:auto;}
+.modal-title{font-family:'Cinzel',serif;font-size:1.05rem;color:var(--gold);margin-bottom:1.25rem;}
+.form-group{margin-bottom:.85rem;}
+.form-group label{font-size:.78rem;color:var(--text2);display:block;margin-bottom:.3rem;}
+.form-group input,.form-group select{width:100%;background:var(--bg3);border:1px solid var(--border);color:var(--text);font-family:'Rajdhani',sans-serif;font-size:.95rem;padding:.55rem .75rem;border-radius:5px;outline:none;}
+.form-group input:focus,.form-group select:focus{border-color:var(--gold);}
+.form-group select option{background:var(--bg3);}
+.modal-actions{display:flex;gap:.65rem;margin-top:1.25rem;}
+.btn-cancel{flex:1;background:var(--bg3);border:1px solid var(--border);color:var(--text2);font-family:'Rajdhani',sans-serif;font-size:.9rem;font-weight:600;padding:.6rem;border-radius:5px;cursor:pointer;touch-action:manipulation;}
+.btn-save{flex:1;background:linear-gradient(135deg,#7c3aed,#c9a84c);border:none;color:#fff;font-family:'Rajdhani',sans-serif;font-size:.9rem;font-weight:700;padding:.6rem;border-radius:5px;cursor:pointer;touch-action:manipulation;}
+.btn-yes{flex:1;background:linear-gradient(135deg,#22c55e,#16a34a);border:none;color:#fff;font-family:'Rajdhani',sans-serif;font-size:.9rem;font-weight:700;padding:.7rem;border-radius:5px;cursor:pointer;touch-action:manipulation;}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-track{background:var(--bg);}::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px;}
+
+/* ── RESPONSIVE ─────────────────────────────────────── */
+@media(max-width:720px){
+  .game-layout{grid-template-columns:1fr;}
+  .sidebar{display:none;}
+  .mobile-nav{display:block;}
+  .main-content{padding:1rem 1rem calc(72px + var(--safe-bottom));max-height:calc(100vh - 60px);}
+  .dash-grid{grid-template-columns:1fr;}
+  .topbar{padding:0 .85rem;gap:.6rem;}
+  .topbar-logo{display:none;}
+  .xp-bar-wrap{max-width:none;}
+  .xp-label{display:none;}
+  .boss-grid{grid-template-columns:1fr;}
+  .inv-grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));}
+  .achieve-grid{grid-template-columns:1fr;}
+  .stat-row{grid-template-columns:90px 1fr 30px;}
+}
+@media(max-width:400px){
+  .class-grid{grid-template-columns:repeat(2,1fr);}
+  .inv-grid{grid-template-columns:repeat(2,1fr);}
+  .quest-tabs{gap:.3rem;}
+  .quest-tab{padding:.38rem .8rem;font-size:.8rem;}
+}
+</style>
+</head>
+<body>
+<canvas id="particles"></canvas>
+
+<!-- ── TITLE ───────────────────────────────────────── -->
+<div id="screen-title">
+  <div style="font-size:1.6rem;margin-bottom:1rem;opacity:.7;">✦ ✦ ✦</div>
+  <div class="title-logo">LIFE XP</div>
+  <div class="title-sub">Turn Your Life Into an RPG</div>
+  <button class="btn-primary" onclick="showCreate()">⚔ Begin Your Journey</button>
+</div>
+
+<!-- ── CREATE ──────────────────────────────────────── -->
+<div id="screen-create">
+  <div style="max-width:680px;width:100%;">
+    <div class="create-title">⚔ Create Your Character</div>
+    <div class="create-sub">YOUR LEGEND BEGINS HERE</div>
+    <div class="input-group">
+      <label>YOUR NAME, HERO</label>
+      <input type="text" id="char-name" placeholder="Enter your name..." maxlength="20" autocomplete="off">
+    </div>
+    <div class="class-label">CHOOSE YOUR CLASS</div>
+    <div class="class-grid">
+      <div class="class-card" onclick="selectClass(this,'Warrior')"><span class="class-icon">⚔️</span><div class="class-name">Warrior</div><div class="class-desc">Fitness, Discipline & Sleep</div></div>
+      <div class="class-card" onclick="selectClass(this,'Scholar')"><span class="class-icon">📚</span><div class="class-name">Scholar</div><div class="class-desc">Reading, Learning & Knowledge</div></div>
+      <div class="class-card" onclick="selectClass(this,'Builder')"><span class="class-icon">🏗️</span><div class="class-name">Builder</div><div class="class-desc">Business, Projects & Career</div></div>
+      <div class="class-card" onclick="selectClass(this,'Sage')"><span class="class-icon">🧘</span><div class="class-name">Sage</div><div class="class-desc">Meditation, Mind & Wellness</div></div>
+      <div class="class-card" onclick="selectClass(this,'Adventurer')"><span class="class-icon">🗺️</span><div class="class-name">Adventurer</div><div class="class-desc">Travel, Experiences & Social</div></div>
+    </div>
+    <button class="btn-primary" onclick="startGame()">Enter the World →</button>
+    <div id="create-error" style="color:#ef4444;margin-top:.9rem;font-size:.88rem;text-align:center;"></div>
+  </div>
+</div>
+
+<!-- ── GAME ────────────────────────────────────────── -->
+<div id="screen-game">
+  <div class="game-layout">
+    <header class="topbar">
+      <div class="topbar-logo">⚔️ LIFE XP</div>
+      <div class="topbar-xp">
+        <div class="level-badge" id="hud-level">1</div>
+        <div class="xp-bar-wrap"><div class="xp-bar-fill" id="hud-xpbar" style="width:0%"></div></div>
+        <div class="xp-label" id="hud-xplabel">0 / 100 XP</div>
+      </div>
+      <div class="topbar-streak" id="hud-streak">🔥 0</div>
+      <div class="topbar-right">
+        <button class="btn-mute" id="btn-mute" onclick="toggleMute()" title="Toggle music">🎵</button>
+        <div class="player-name" id="hud-name"></div>
+      </div>
+    </header>
+
+    <nav class="sidebar">
+      <div class="nav-item active" onclick="showPanel('dashboard',this)"><span class="nav-icon">🏠</span> Dashboard</div>
+      <div class="nav-item" onclick="showPanel('quests',this)"><span class="nav-icon">📜</span> Quests</div>
+      <div class="nav-item" onclick="showPanel('bosses',this)"><span class="nav-icon">🐉</span> Boss Battles</div>
+      <div class="nav-item" onclick="showPanel('inventory',this)"><span class="nav-icon">🎒</span> Inventory</div>
+      <div class="nav-item" onclick="showPanel('character',this)"><span class="nav-icon">👤</span> Character</div>
+      <div class="nav-item" onclick="showPanel('achievements',this)"><span class="nav-icon">🏆</span> Achievements</div>
+    </nav>
+
+    <main class="main-content">
+      <!-- DASHBOARD -->
+      <div class="panel active" id="panel-dashboard">
+        <div class="section-title">🏠 Dashboard</div>
+        <div class="dash-grid">
+          <div class="card">
+            <div class="card-title">🧙 Character</div>
+            <div class="avatar-container">
+              <div class="avatar-display"><span id="avatar-emoji">🧑</span></div>
+              <div class="avatar-title" id="avatar-name"></div>
+              <div class="avatar-class-badge" id="avatar-class"></div>
+              <div style="font-size:.75rem;color:var(--text2);text-align:center;" id="avatar-title-text"></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">📊 Stats</div>
+            <div class="stat-list" id="stat-list"></div>
+          </div>
+          <div class="card" style="grid-column:1/-1;">
+            <div class="card-title" style="justify-content:space-between;">
+              <span>⚡ Recent Activity</span>
+              <span id="total-xp-label" style="color:var(--text2);font-size:.75rem;"></span>
+            </div>
+            <div class="recent-activity" id="activity-log"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- QUESTS -->
+      <div class="panel" id="panel-quests">
+        <div class="section-title">📜 Quest Log</div>
+        <div class="quest-tabs">
+          <button class="quest-tab active" onclick="showQuestTab('daily',this)">⚡ Daily</button>
+          <button class="quest-tab" onclick="showQuestTab('weekly',this)">📅 Weekly</button>
+          <button class="quest-tab" onclick="showQuestTab('epic',this)">🌟 Epic</button>
+        </div>
+        <div class="quest-list" id="quest-list"></div>
+        <button class="add-quest-btn" onclick="openAddQuest()">+ Add Custom Quest</button>
+      </div>
+
+      <!-- BOSSES -->
+      <div class="panel" id="panel-bosses">
+        <div class="section-title">🐉 Boss Battles</div>
+        <div class="boss-grid" id="boss-grid"></div>
+        <button class="add-quest-btn" onclick="openAddBoss()" style="margin-top:1.25rem;">+ Summon New Boss</button>
+      </div>
+
+      <!-- INVENTORY -->
+      <div class="panel" id="panel-inventory">
+        <div class="section-title">🎒 Rewards</div>
+        <div style="color:var(--text2);font-size:.85rem;margin-bottom:1.25rem;">Earn XP to unlock real-life rewards. You decide what's worth it.</div>
+        <div class="inv-grid" id="inv-grid"></div>
+        <button class="add-quest-btn" onclick="openAddItem()" style="margin-top:1.25rem;">+ Add Reward</button>
+      </div>
+
+      <!-- CHARACTER -->
+      <div class="panel" id="panel-character">
+        <div class="section-title">👤 Character Sheet</div>
+        <div class="dash-grid">
+          <div class="card">
+            <div class="card-title">🎭 Avatar Evolution</div>
+            <div style="text-align:center;">
+              <div class="avatar-display" style="width:130px;height:130px;font-size:4.5rem;margin:0 auto .9rem;"><span id="char-avatar-emoji">🧑</span></div>
+              <div id="char-tier-name" style="font-family:'Cinzel',serif;color:var(--gold);font-size:.95rem;margin-bottom:.65rem;"></div>
+              <div style="font-size:.72rem;color:var(--text2);line-height:2;">Lv 10 → ⚔️ Adventurer<br>Lv 25 → 🛡️ Champion<br>Lv 50 → 👑 Hero<br>Lv 100 → 🌟 Legend</div>
+            </div>
+          </div>
+          <div class="card"><div class="card-title">📈 Progress</div><div id="char-stats-detail"></div></div>
+        </div>
+      </div>
+
+      <!-- ACHIEVEMENTS -->
+      <div class="panel" id="panel-achievements">
+        <div class="section-title">🏆 Achievements</div>
+        <div class="achieve-grid" id="achieve-grid"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- MOBILE NAV -->
+  <nav class="mobile-nav">
+    <div class="mobile-nav-inner">
+      <button class="mob-nav-item active" onclick="showPanel('dashboard',this,true)"><span class="mob-nav-icon">🏠</span>Home</button>
+      <button class="mob-nav-item" onclick="showPanel('quests',this,true)"><span class="mob-nav-icon">📜</span>Quests</button>
+      <button class="mob-nav-item" onclick="showPanel('bosses',this,true)"><span class="mob-nav-icon">🐉</span>Bosses</button>
+      <button class="mob-nav-item" onclick="showPanel('inventory',this,true)"><span class="mob-nav-icon">🎒</span>Loot</button>
+      <button class="mob-nav-item" onclick="showPanel('character',this,true)"><span class="mob-nav-icon">👤</span>Hero</button>
+      <button class="mob-nav-item" onclick="showPanel('achievements',this,true)"><span class="mob-nav-icon">🏆</span>Awards</button>
+    </div>
+  </nav>
+</div>
+
+<!-- NOTIFICATION -->
+<div id="notification"><div class="notif-title" id="notif-title"></div><div class="notif-body" id="notif-body"></div></div>
+
+<!-- LEVEL UP -->
+<div id="levelup-overlay">
+  <div class="levelup-box">
+    <div style="font-size:4.5rem;margin-bottom:.8rem;">⬆️</div>
+    <div class="levelup-title">LEVEL UP!</div>
+    <div class="levelup-level" id="levelup-text"></div>
+    <button class="btn-primary" onclick="closeLevelUp()" style="margin-top:1.5rem;">Continue →</button>
+  </div>
+</div>
+
+<!-- CONFIRM MODAL -->
+<div class="modal-overlay" id="modal-confirm">
+  <div class="modal">
+    <span class="confirm-quest-icon" id="conf-icon"></span>
+    <div class="confirm-quest-name" id="conf-title"></div>
+    <div class="confirm-reward-box">
+      <div class="confirm-reward-val" id="conf-reward"></div>
+      <div style="font-size:.72rem;color:var(--text2);margin-top:.3rem;" id="conf-sub"></div>
+    </div>
+    <div class="confirm-honesty">"Be honest with yourself. Real XP for real effort. No shortcuts, hero."</div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal('modal-confirm')">Not Yet</button>
+      <button class="btn-yes" id="conf-btn">✓ I Did It!</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD QUEST -->
+<div class="modal-overlay" id="modal-quest">
+  <div class="modal">
+    <div class="modal-title">📜 New Quest</div>
+    <div class="form-group"><label>Quest Name</label><input type="text" id="q-name" placeholder="e.g. Morning Run" autocomplete="off"></div>
+    <div class="form-group"><label>Icon (emoji)</label><input type="text" id="q-icon" placeholder="🏃" maxlength="2" value="⭐"></div>
+    <div class="form-group"><label>XP Reward</label><input type="number" id="q-xp" placeholder="50" min="1" max="9999" inputmode="numeric"></div>
+    <div class="form-group"><label>Type</label><select id="q-type"><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="epic">Epic</option></select></div>
+    <div class="form-group"><label>Stat Bonus</label><select id="q-stat"><option value="strength">Strength</option><option value="intelligence">Intelligence</option><option value="wisdom">Wisdom</option><option value="charisma">Charisma</option><option value="wealth">Wealth</option><option value="endurance">Endurance</option></select></div>
+    <div class="modal-actions"><button class="btn-cancel" onclick="closeModal('modal-quest')">Cancel</button><button class="btn-save" onclick="saveQuest()">Add Quest</button></div>
+  </div>
+</div>
+
+<!-- ADD BOSS -->
+<div class="modal-overlay" id="modal-boss">
+  <div class="modal">
+    <div class="modal-title">🐉 Summon Boss</div>
+    <div class="form-group"><label>Boss Name</label><input type="text" id="b-name" placeholder="e.g. The Laziness Dragon" autocomplete="off"></div>
+    <div class="form-group"><label>Icon (emoji)</label><input type="text" id="b-icon" placeholder="🐉" maxlength="2" value="👹"></div>
+    <div class="form-group"><label>Total HP</label><input type="number" id="b-hp" placeholder="1000" min="100" max="999999" inputmode="numeric"></div>
+    <div class="form-group"><label>Action (what you do to deal damage)</label><input type="text" id="b-action" placeholder="e.g. Study Session" autocomplete="off"></div>
+    <div class="form-group"><label>Damage per Action</label><input type="number" id="b-dmg" placeholder="100" min="1" inputmode="numeric"></div>
+    <div class="modal-actions"><button class="btn-cancel" onclick="closeModal('modal-boss')">Cancel</button><button class="btn-save" onclick="saveBoss()">Summon Boss</button></div>
+  </div>
+</div>
+
+<!-- ADD ITEM -->
+<div class="modal-overlay" id="modal-item">
+  <div class="modal">
+    <div class="modal-title">🎁 New Reward</div>
+    <div class="form-group"><label>Reward Name</label><input type="text" id="i-name" placeholder="e.g. Movie Night" autocomplete="off"></div>
+    <div class="form-group"><label>Icon (emoji)</label><input type="text" id="i-icon" placeholder="🎬" maxlength="2" value="🎁"></div>
+    <div class="form-group"><label>XP Cost to Unlock</label><input type="number" id="i-cost" placeholder="500" min="1" inputmode="numeric"></div>
+    <div class="modal-actions"><button class="btn-cancel" onclick="closeModal('modal-item')">Cancel</button><button class="btn-save" onclick="saveItem()">Add Reward</button></div>
+  </div>
+</div>
+
+<script>
+// ════════════════════════════════════════════════════
+//  AUDIO ENGINE
+// ════════════════════════════════════════════════════
+const SFX = (() => {
+  let AC, master, muted = false, started = false;
+  let melodyTimer = null;
+  let melodyIdx = 0;
+
+  // Pentatonic scale C3–C5 (Hz)
+  const PENTA = [130.81,146.83,164.81,196.00,220.00,261.63,293.66,329.63,392.00,440.00,523.25,587.33,659.25];
+  const MELODY_PAT = [4,7,9,7,4,2,0,4,9,7,4,7,9,11,9,7,4,0,2,4,7,4,2,0,4,7,4,9];
+  const CHORD = [4,7,9]; // play as pad
+
+  function init() {
+    if (AC) return;
+    AC = new (window.AudioContext || window.webkitAudioContext)();
+    master = AC.createGain(); master.gain.value = 0.35; master.connect(AC.destination);
+  }
+
+  function tone(freq, type, vol, start, dur, masterGain) {
+    const osc = AC.createOscillator();
+    const g = AC.createGain();
+    const dest = masterGain || master;
+    osc.type = type; osc.frequency.value = freq;
+    g.gain.setValueAtTime(0, start);
+    g.gain.linearRampToValueAtTime(vol, start + 0.06);
+    g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+    osc.connect(g); g.connect(dest);
+    osc.start(start); osc.stop(start + dur + 0.05);
+  }
+
+  function startAmbient() {
+    if (!AC || muted) return;
+    // Soft drone pad (two detuned sines)
+    [PENTA[0], PENTA[2], PENTA[4]].forEach((f, i) => {
+      const osc = AC.createOscillator();
+      const g = AC.createGain();
+      osc.type = 'sine'; osc.frequency.value = f;
+      osc.detune.value = (i - 1) * 5;
+      g.gain.value = 0.022; osc.connect(g); g.connect(master); osc.start();
+    });
+    scheduleMelody();
+  }
+
+  function scheduleMelody() {
+    if (!AC || muted) return;
+    const note = PENTA[MELODY_PAT[melodyIdx % MELODY_PAT.length]];
+    melodyIdx++;
+    // Main melody note
+    tone(note, 'sine', 0.07, AC.currentTime, 1.4, master);
+    // Occasional harmony
+    if (melodyIdx % 4 === 0) tone(note * 1.5, 'sine', 0.025, AC.currentTime + 0.12, 1.2, master);
+    // Subtle bass pulse every 8 notes
+    if (melodyIdx % 8 === 0) tone(PENTA[0] / 2, 'sine', 0.04, AC.currentTime, 2.0, master);
+
+    const intervals = [0.55, 0.75, 1.0, 0.75, 1.1, 0.55];
+    const next = intervals[melodyIdx % intervals.length] * 1000;
+    melodyTimer = setTimeout(scheduleMelody, next);
+  }
+
+  function stopMelody() { clearTimeout(melodyTimer); }
+
+  // ─ SFX ─
+  function sfxXP() {
+    if (!AC || muted) return;
+    [523.25, 659.25, 783.99].forEach((f, i) => {
+      setTimeout(() => tone(f, 'sine', 0.12, AC.currentTime, 0.22, master), i * 70);
+    });
+  }
+
+  function sfxLevelUp() {
+    if (!AC || muted) return;
+    const seq = [523.25, 659.25, 783.99, 1046.5, 1318.5];
+    seq.forEach((f, i) => {
+      setTimeout(() => { tone(f, 'sine', 0.14, AC.currentTime, 0.4, master); tone(f*1.5, 'triangle', 0.05, AC.currentTime, 0.35, master); }, i * 120);
+    });
+  }
+
+  function sfxQuestDone() {
+    if (!AC || muted) return;
+    [392, 523.25, 659.25, 783.99].forEach((f, i) => {
+      setTimeout(() => tone(f, 'sine', 0.12, AC.currentTime, 0.5, master), i * 90);
+    });
+  }
+
+  function sfxBossHit() {
+    if (!AC || muted) return;
+    tone(110, 'sawtooth', 0.12, AC.currentTime, 0.18, master);
+    tone(87.3, 'square', 0.08, AC.currentTime + 0.05, 0.25, master);
+  }
+
+  function sfxBossKill() {
+    if (!AC || muted) return;
+    const triumph = [261.63, 329.63, 392, 261.63*2, 329.63*2];
+    triumph.forEach((f, i) => {
+      setTimeout(() => { tone(f, 'sine', 0.13, AC.currentTime, 0.6, master); tone(f*2, 'sine', 0.04, AC.currentTime, 0.5, master); }, i * 150);
+    });
+  }
+
+  function sfxUnlock() {
+    if (!AC || muted) return;
+    [880, 1108.7, 1318.5, 1760].forEach((f, i) => {
+      setTimeout(() => tone(f, 'sine', 0.1, AC.currentTime, 0.3, master), i * 80);
+    });
+  }
+
+  function sfxClick() {
+    if (!AC || muted) return;
+    tone(600, 'sine', 0.06, AC.currentTime, 0.1, master);
+  }
+
+  function toggle() {
+    if (!AC) return;
+    muted = !muted;
+    master.gain.value = muted ? 0 : 0.35;
+    if (!muted && started) { melodyIdx = 0; scheduleMelody(); }
+    else if (muted) stopMelody();
+    return muted;
+  }
+
+  function start() {
+    init();
+    if (started) return;
+    started = true;
+    if (AC.state === 'suspended') AC.resume().then(startAmbient);
+    else startAmbient();
+  }
+
+  return { start, toggle, sfxXP, sfxLevelUp, sfxQuestDone, sfxBossHit, sfxBossKill, sfxUnlock, sfxClick };
+})();
+
+// ════════════════════════════════════════════════════
+//  GAME DATA
+// ════════════════════════════════════════════════════
+const CLASSES = { Warrior:{icon:'⚔️',bonus:'strength'}, Scholar:{icon:'📚',bonus:'intelligence'}, Builder:{icon:'🏗️',bonus:'wealth'}, Sage:{icon:'🧘',bonus:'wisdom'}, Adventurer:{icon:'🗺️',bonus:'charisma'} };
+const STAT_COLORS = { strength:'#ef4444', intelligence:'#3b82f6', wisdom:'#a855f7', charisma:'#f97316', wealth:'#22c55e', endurance:'#c9a84c' };
+const STAT_ICONS  = { strength:'💪', intelligence:'🧠', wisdom:'✨', charisma:'🌟', wealth:'💰', endurance:'🔥' };
+const LEVEL_TITLES= [[1,'Peasant'],[5,'Initiate'],[10,'Adventurer'],[15,'Warrior'],[20,'Champion'],[30,'Hero'],[40,'Legend'],[50,'Master'],[75,'Grandmaster'],[100,'Mythic']];
+const AVATAR_TIERS= [[0,'🧑'],[10,'⚔️'],[25,'🛡️'],[50,'👑'],[100,'🌟']];
+const ACH_DEF = [
+  {id:'first_quest',icon:'⭐',name:'First Steps',desc:'Complete your first quest',check:s=>s.totalQuestsCompleted>=1},
+  {id:'ten_quests',icon:'🌟',name:'Dedicated',desc:'Complete 10 quests',check:s=>s.totalQuestsCompleted>=10},
+  {id:'fifty_quests',icon:'💫',name:'Obsessed',desc:'Complete 50 quests',check:s=>s.totalQuestsCompleted>=50},
+  {id:'level5',icon:'🔥',name:'Rising',desc:'Reach Level 5',check:s=>s.level>=5},
+  {id:'level10',icon:'⚡',name:'Veteran',desc:'Reach Level 10',check:s=>s.level>=10},
+  {id:'level25',icon:'🛡️',name:'Champion',desc:'Reach Level 25',check:s=>s.level>=25},
+  {id:'level50',icon:'👑',name:'Hero',desc:'Reach Level 50',check:s=>s.level>=50},
+  {id:'streak3',icon:'🔥',name:'On Fire',desc:'3-day streak',check:s=>s.bestStreak>=3},
+  {id:'streak7',icon:'🌊',name:'Unstoppable',desc:'7-day streak',check:s=>s.bestStreak>=7},
+  {id:'streak30',icon:'💎',name:'Iron Will',desc:'30-day streak',check:s=>s.bestStreak>=30},
+  {id:'first_boss',icon:'🐉',name:'Dragon Slayer',desc:'Defeat your first boss',check:s=>s.bossesDefeated>=1},
+  {id:'three_bosses',icon:'👹',name:'Boss Hunter',desc:'Defeat 3 bosses',check:s=>s.bossesDefeated>=3},
+  {id:'xp500',icon:'🪙',name:'XP Collector',desc:'Earn 500 total XP',check:s=>s.totalXpEarned>=500},
+  {id:'xp2500',icon:'🏅',name:'XP Master',desc:'Earn 2,500 total XP',check:s=>s.totalXpEarned>=2500},
+  {id:'xp10000',icon:'🏆',name:'XP Legend',desc:'Earn 10,000 total XP',check:s=>s.totalXpEarned>=10000},
+];
+
+let state = {}, selectedClass = null, currentQuestTab = 'daily';
+
+function defaultState(name, cls) {
+  return {
+    name, class: cls, level:1, xp:0, totalXpEarned:0,
+    stats:{strength:10,intelligence:10,wisdom:10,charisma:10,wealth:10,endurance:10},
+    streak:0, bestStreak:0, lastLoginDate:null,
+    totalQuestsCompleted:0, bossesDefeated:0, achievements:[], activityLog:[],
+    quests:{
+      daily:[
+        {id:1,name:'Drink 8 glasses of water',icon:'💧',xp:15,stat:'endurance',completed:false},
+        {id:2,name:'Wake up on time',icon:'⏰',xp:10,stat:'endurance',completed:false},
+        {id:3,name:'Read 10 pages',icon:'📖',xp:25,stat:'intelligence',completed:false},
+        {id:4,name:'30-min workout',icon:'🏋️',xp:50,stat:'strength',completed:false},
+        {id:5,name:'Meditate 10 minutes',icon:'🧘',xp:20,stat:'wisdom',completed:false},
+        {id:6,name:'Walk 5,000 steps',icon:'🚶',xp:25,stat:'strength',completed:false},
+        {id:7,name:'Write in journal',icon:'✏️',xp:20,stat:'wisdom',completed:false},
+      ],
+      weekly:[
+        {id:101,name:'Complete 4 workouts',icon:'💪',xp:150,stat:'strength',completed:false},
+        {id:102,name:'Finish a book chapter',icon:'📚',xp:75,stat:'intelligence',completed:false},
+        {id:103,name:'Cook a healthy meal',icon:'🥗',xp:60,stat:'endurance',completed:false},
+        {id:104,name:'Network or socialize',icon:'🤝',xp:80,stat:'charisma',completed:false},
+        {id:105,name:'Save money this week',icon:'💰',xp:100,stat:'wealth',completed:false},
+        {id:106,name:'Learn something new',icon:'🎓',xp:90,stat:'intelligence',completed:false},
+      ],
+      epic:[
+        {id:201,name:'Finish a full book',icon:'📕',xp:500,stat:'intelligence',completed:false},
+        {id:202,name:'Complete an online course',icon:'🎓',xp:750,stat:'intelligence',completed:false},
+        {id:203,name:'30-day no junk food',icon:'🥦',xp:1000,stat:'endurance',completed:false},
+        {id:204,name:'Save $500',icon:'💎',xp:800,stat:'wealth',completed:false},
+        {id:205,name:'Learn a new skill',icon:'🛠️',xp:600,stat:'wisdom',completed:false},
+        {id:206,name:'Run a 5K',icon:'🏃',xp:700,stat:'strength',completed:false},
+      ]
+    },
+    bosses:[
+      {id:1,name:'The Laziness Dragon',icon:'🐉',maxHp:1000,currentHp:1000,action:'Complete a Task',damage:100,defeated:false},
+      {id:2,name:'Debt Demon',icon:'👹',maxHp:5000,currentHp:5000,action:'Pay $100',damage:100,defeated:false},
+      {id:3,name:'Procrastination Specter',icon:'👻',maxHp:800,currentHp:800,action:'Start Something',damage:80,defeated:false},
+    ],
+    inventory:[
+      {id:1,name:'Movie Night',icon:'🎬',cost:200,unlocked:false},
+      {id:2,name:'New Video Game',icon:'🎮',cost:500,unlocked:false},
+      {id:3,name:'Nice Dinner',icon:'🍽️',cost:300,unlocked:false},
+      {id:4,name:'Weekend Trip',icon:'✈️',cost:1500,unlocked:false},
+      {id:5,name:'New Gadget',icon:'📱',cost:2000,unlocked:false},
+      {id:6,name:'Spa Day',icon:'🛁',cost:400,unlocked:false},
+    ]
+  };
+}
+
+// ════════════════════════════════════════════════════
+//  SAVE / LOAD
+// ════════════════════════════════════════════════════
+function save() { try { localStorage.setItem('lifexp_v4', JSON.stringify(state)); } catch(e) {} }
+function load() { try { const s = localStorage.getItem('lifexp_v4'); if(s){state=JSON.parse(s);return true;} } catch(e){} return false; }
+
+// ════════════════════════════════════════════════════
+//  XP & LEVELING
+// ════════════════════════════════════════════════════
+function xpForLevel(l) { return Math.floor(100 * Math.pow(l, 1.3)); }
+
+function addXP(amount, reason, statKey) {
+  state.xp += amount; state.totalXpEarned += amount;
+  if (statKey && state.stats[statKey] !== undefined)
+    state.stats[statKey] = Math.min(100, state.stats[statKey] + Math.ceil(amount / 15));
+  state.activityLog.unshift({icon:'⚡', text:reason, xp:amount, ts:Date.now()});
+  if (state.activityLog.length > 20) state.activityLog.pop();
+  let leveled = false;
+  while (state.xp >= xpForLevel(state.level)) { state.xp -= xpForLevel(state.level); state.level++; leveled = true; }
+  save();
+  if (leveled) { SFX.sfxLevelUp(); showLevelUp(); }
+  else { SFX.sfxXP(); showNotification('⚡ XP Gained', `+${amount} XP — ${reason}`); }
+  checkAchievements(); updateHUD(); renderDashboard();
+}
+
+// ════════════════════════════════════════════════════
+//  STREAK
+// ════════════════════════════════════════════════════
+function checkStreak() {
+  const today = new Date().toDateString();
+  if (state.lastLoginDate === today) return;
+  const yesterday = new Date(Date.now() - 86400000).toDateString();
+  state.streak = (state.lastLoginDate === yesterday) ? state.streak + 1 : 1;
+  state.bestStreak = Math.max(state.bestStreak, state.streak);
+  state.lastLoginDate = today; save();
+}
+
+// ════════════════════════════════════════════════════
+//  SCREENS
+// ════════════════════════════════════════════════════
+function showCreate() {
+  SFX.start(); SFX.sfxClick();
+  document.getElementById('screen-title').style.display = 'none';
+  document.getElementById('screen-create').style.display = 'flex';
+}
+function selectClass(el, cls) {
+  SFX.sfxClick();
+  document.querySelectorAll('.class-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected'); selectedClass = cls;
+}
+function startGame() {
+  const name = document.getElementById('char-name').value.trim();
+  const err = document.getElementById('create-error');
+  if (!name) { err.textContent = 'Please enter your name, hero.'; return; }
+  if (!selectedClass) { err.textContent = 'Choose your class to continue.'; return; }
+  SFX.sfxQuestDone();
+  state = defaultState(name, selectedClass);
+  state.stats[CLASSES[selectedClass].bonus] = Math.min(100, state.stats[CLASSES[selectedClass].bonus] + 15);
+  checkStreak(); save(); enterGame();
+}
+function enterGame() {
+  document.getElementById('screen-create').style.display = 'none';
+  document.getElementById('screen-title').style.display = 'none';
+  document.getElementById('screen-game').style.display = 'block';
+  updateHUD(); renderDashboard(); renderQuests('daily'); renderBosses(); renderInventory(); renderAchievements(); renderCharacterSheet();
+}
+
+// ════════════════════════════════════════════════════
+//  HUD
+// ════════════════════════════════════════════════════
+function updateHUD() {
+  const need = xpForLevel(state.level);
+  const pct = Math.min(100, (state.xp / need) * 100);
+  document.getElementById('hud-level').textContent = state.level;
+  document.getElementById('hud-xpbar').style.width = pct + '%';
+  document.getElementById('hud-xplabel').textContent = `${state.xp.toLocaleString()} / ${need.toLocaleString()} XP`;
+  document.getElementById('hud-streak').textContent = `🔥 ${state.streak}`;
+  document.getElementById('hud-name').textContent = state.name;
+}
+
+// ════════════════════════════════════════════════════
+//  PANELS
+// ════════════════════════════════════════════════════
+function showPanel(id, el, isMobile) {
+  SFX.sfxClick();
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  if (isMobile) {
+    document.querySelectorAll('.mob-nav-item').forEach(n => n.classList.remove('active'));
+  } else {
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  }
+  if (el) el.classList.add('active');
+  // sync both navs
+  const panelMap = {dashboard:0,quests:1,bosses:2,inventory:3,character:4,achievements:5};
+  const idx = panelMap[id];
+  if (idx !== undefined) {
+    document.querySelectorAll('.nav-item')[idx]?.classList.add('active');
+    document.querySelectorAll('.mob-nav-item')[idx]?.classList.add('active');
+  }
+  if (id==='quests') renderQuests(currentQuestTab);
+  if (id==='bosses') renderBosses();
+  if (id==='inventory') renderInventory();
+  if (id==='achievements') renderAchievements();
+  if (id==='character') renderCharacterSheet();
+  if (id==='dashboard') renderDashboard();
+}
+
+// ════════════════════════════════════════════════════
+//  DASHBOARD
+// ════════════════════════════════════════════════════
+function getAvatarEmoji(l){let e='🧑';for(const[lv,em]of AVATAR_TIERS)if(l>=lv)e=em;return e;}
+function getTierName(l){let t='Peasant';for(const[lv,ti]of LEVEL_TITLES)if(l>=lv)t=ti;return t;}
+
+function renderDashboard() {
+  const emoji = getAvatarEmoji(state.level);
+  document.getElementById('avatar-emoji').textContent = emoji;
+  document.getElementById('avatar-name').textContent = state.name;
+  document.getElementById('avatar-class').textContent = (CLASSES[state.class]?.icon||'') + ' ' + state.class;
+  document.getElementById('avatar-title-text').textContent = getTierName(state.level) + ' — Level ' + state.level;
+  document.getElementById('stat-list').innerHTML = Object.entries(state.stats).map(([k,v]) => `
+    <div class="stat-row">
+      <div class="stat-name">${STAT_ICONS[k]||''} ${k[0].toUpperCase()+k.slice(1)}</div>
+      <div class="stat-bar"><div class="stat-fill" style="width:${v}%;background:${STAT_COLORS[k]};"></div></div>
+      <div class="stat-value">${v}</div>
+    </div>`).join('');
+  const log = document.getElementById('activity-log');
+  log.innerHTML = state.activityLog.length === 0
+    ? '<div style="color:var(--text2);font-size:.85rem;padding:.4rem 0;">No activity yet. Complete quests to earn XP!</div>'
+    : state.activityLog.slice(0,8).map(a=>`<div class="activity-item"><span>${a.icon}</span><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${a.text}</span><span class="activity-xp">+${a.xp} XP</span></div>`).join('');
+  document.getElementById('total-xp-label').textContent = 'Total XP: ' + state.totalXpEarned.toLocaleString();
+}
+
+// ════════════════════════════════════════════════════
+//  CONFIRM SYSTEM  (no free completions!)
+// ════════════════════════════════════════════════════
+function showConfirm(icon, title, rewardText, subText, onConfirm) {
+  document.getElementById('conf-icon').textContent = icon;
+  document.getElementById('conf-title').textContent = title;
+  document.getElementById('conf-reward').textContent = rewardText;
+  document.getElementById('conf-sub').textContent = subText;
+  const btn = document.getElementById('conf-btn');
+  btn.onclick = () => { SFX.sfxClick(); closeModal('modal-confirm'); onConfirm(); };
+  document.getElementById('modal-confirm').classList.add('show');
+}
+
+// ════════════════════════════════════════════════════
+//  QUESTS
+// ════════════════════════════════════════════════════
+function showQuestTab(tab, el) {
+  SFX.sfxClick();
+  document.querySelectorAll('.quest-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active'); currentQuestTab = tab; renderQuests(tab);
+}
+function renderQuests(tab) {
+  document.getElementById('quest-list').innerHTML = state.quests[tab].map((q, i) => `
+    <div class="quest-item ${q.completed?'completed':''}">
+      <div class="quest-icon">${q.icon}</div>
+      <div class="quest-info">
+        <div class="quest-name">${q.name}</div>
+        <div class="quest-desc">${q.completed ? '✅ Completed' : q.stat[0].toUpperCase()+q.stat.slice(1)+' +' }</div>
+      </div>
+      <div class="quest-xp">+${q.xp} XP</div>
+      <button class="btn-complete" ${q.completed?'disabled':`onclick="confirmCompleteQuest('${tab}',${i})"`}>
+        ${q.completed ? '✓ Done' : 'Complete'}
+      </button>
+    </div>`).join('');
+}
+
+function confirmCompleteQuest(tab, idx) {
+  const q = state.quests[tab][idx];
+  if (q.completed) return;
+  SFX.sfxClick();
+  showConfirm(
+    q.icon,
+    `"${q.name}"`,
+    `+${q.xp} XP  •  ${q.stat[0].toUpperCase()+q.stat.slice(1)} boost`,
+    `Did you actually do this? Only count it if you did.`,
+    () => completeQuest(tab, idx)
+  );
+}
+
+function completeQuest(tab, idx) {
+  const q = state.quests[tab][idx];
+  if (q.completed) return;
+  q.completed = true; state.totalQuestsCompleted++;
+  SFX.sfxQuestDone();
+  addXP(q.xp, 'Quest: ' + q.name, q.stat);
+  renderQuests(tab);
+}
+
+// ════════════════════════════════════════════════════
+//  BOSSES
+// ════════════════════════════════════════════════════
+function renderBosses() {
+  document.getElementById('boss-grid').innerHTML = state.bosses.map((b, i) => {
+    const pct = (b.currentHp / b.maxHp) * 100;
+    if (b.defeated) return `<div class="boss-card" style="opacity:.38;"><div class="boss-name">${b.icon} ${b.name}</div><div class="boss-defeated">☠️ DEFEATED</div></div>`;
+    const hpColor = pct > 60 ? '#ef4444' : pct > 30 ? '#f97316' : '#dc2626';
+    return `<div class="boss-card">
+      <div class="boss-name">${b.icon} ${b.name}</div>
+      <div class="boss-hp-label">❤️ ${b.currentHp.toLocaleString()} / ${b.maxHp.toLocaleString()} HP</div>
+      <div class="boss-hp-bar">
+        <div class="boss-hp-fill" style="width:${pct}%;background:linear-gradient(90deg,#7f1d1d,${hpColor});"></div>
+        <div class="boss-hp-text">${Math.round(pct)}%</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;">
+        <button class="btn-attack" onclick="confirmAttackBoss(${i})">⚔️ ${b.action}</button>
+        <span style="font-size:.68rem;color:var(--text2);">−${b.damage} HP per action</span>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function confirmAttackBoss(idx) {
+  const b = state.bosses[idx];
+  if (b.defeated) return;
+  SFX.sfxClick();
+  showConfirm(
+    b.icon,
+    `Attack: ${b.name}`,
+    `−${b.damage} HP dealt to boss`,
+    `Did you actually: ${b.action}? No cheating, hero.`,
+    () => attackBoss(idx)
+  );
+}
+
+function attackBoss(idx) {
+  const b = state.bosses[idx]; if (b.defeated) return;
+  b.currentHp = Math.max(0, b.currentHp - b.damage);
+  if (b.currentHp === 0) {
+    b.defeated = true; state.bossesDefeated++;
+    SFX.sfxBossKill();
+    addXP(Math.ceil(b.maxHp / 10), '⚔️ Boss Defeated: ' + b.name, 'endurance');
+    showNotification('☠️ BOSS DEFEATED!', b.name + ' has been vanquished!');
+  } else {
+    SFX.sfxBossHit();
+    addXP(Math.ceil(b.damage / 10), 'Attacked ' + b.name, 'endurance');
+    showNotification('⚔️ Attack!', `Dealt ${b.damage} damage to ${b.name}!`);
+  }
+  save(); renderBosses();
+}
+
+// ════════════════════════════════════════════════════
+//  INVENTORY
+// ════════════════════════════════════════════════════
+function renderInventory() {
+  document.getElementById('inv-grid').innerHTML = state.inventory.map((item, i) => {
+    const canUnlock = !item.unlocked && state.totalXpEarned >= item.cost;
+    return `<div class="inv-item ${item.unlocked?'unlocked':canUnlock?'can-unlock':'locked'}">
+      <span class="inv-lock">${item.unlocked ? '✅' : '🔒'}</span>
+      <span class="inv-icon">${item.icon}</span>
+      <div class="inv-name">${item.name}</div>
+      <div class="inv-cost">${item.cost.toLocaleString()} XP</div>
+      ${canUnlock ? `<button class="btn-complete" style="margin-top:.4rem;width:100%;font-size:.75rem;" onclick="unlockItem(${i})">🎉 Unlock!</button>` : ''}
+    </div>`;
+  }).join('');
+}
+function unlockItem(idx) {
+  state.inventory[idx].unlocked = true; save();
+  SFX.sfxUnlock();
+  showNotification('🎁 Reward Unlocked!', 'You unlocked: ' + state.inventory[idx].name);
+  renderInventory();
+}
+
+// ════════════════════════════════════════════════════
+//  ACHIEVEMENTS
+// ════════════════════════════════════════════════════
+function checkAchievements() {
+  ACH_DEF.forEach(a => {
+    if (!state.achievements.includes(a.id) && a.check(state)) {
+      state.achievements.push(a.id); save();
+      setTimeout(() => showNotification('🏆 Achievement!', a.icon + ' ' + a.name + ' — ' + a.desc), 2000);
+    }
+  });
+  renderAchievements();
+}
+function renderAchievements() {
+  document.getElementById('achieve-grid').innerHTML = ACH_DEF.map(a => {
+    const earned = state.achievements.includes(a.id);
+    return `<div class="achieve-item ${earned ? 'earned' : ''}" style="${!earned ? 'opacity:.3;filter:grayscale(1)' : ''}">
+      <div class="achieve-icon">${a.icon}</div>
+      <div><div class="achieve-name">${a.name}</div><div class="achieve-desc">${a.desc}</div></div>
+    </div>`;
+  }).join('');
+}
+
+// ════════════════════════════════════════════════════
+//  CHARACTER SHEET
+// ════════════════════════════════════════════════════
+function renderCharacterSheet() {
+  const emoji = getAvatarEmoji(state.level);
+  document.getElementById('char-avatar-emoji').textContent = emoji;
+  document.getElementById('char-tier-name').textContent = getTierName(state.level) + ' (Level ' + state.level + ')';
+  const need = xpForLevel(state.level);
+  document.getElementById('char-stats-detail').innerHTML = `
+    <div style="display:flex;flex-direction:column;gap:.55rem;">
+      ${[
+        ['Class', (CLASSES[state.class]?.icon||'') + ' ' + state.class, 'var(--gold)'],
+        ['Level', state.level, null],
+        ['XP to Next', (need - state.xp).toLocaleString(), 'var(--gold)'],
+        ['Total XP Earned', state.totalXpEarned.toLocaleString(), null],
+        ['Quests Done', state.totalQuestsCompleted, null],
+        ['Current Streak', '🔥 ' + state.streak + ' days', '#ff6b35'],
+        ['Best Streak', '🏆 ' + state.bestStreak + ' days', null],
+        ['Bosses Defeated', '☠️ ' + state.bossesDefeated, null],
+        ['Achievements', state.achievements.length + ' / ' + ACH_DEF.length, null],
+      ].map(([k,v,c]) => `<div style="display:flex;justify-content:space-between;padding:.38rem 0;border-bottom:1px solid rgba(255,255,255,.05);">
+        <span style="color:var(--text2);font-size:.82rem;">${k}</span>
+        <span style="font-weight:700;font-size:.82rem;${c?'color:'+c:''}">${v}</span>
+      </div>`).join('')}
+    </div>`;
+}
+
+// ════════════════════════════════════════════════════
+//  NOTIFICATIONS
+// ════════════════════════════════════════════════════
+let notifTimer;
+function showNotification(title, body) {
+  document.getElementById('notif-title').textContent = title;
+  document.getElementById('notif-body').textContent = body;
+  const n = document.getElementById('notification');
+  n.classList.add('show'); clearTimeout(notifTimer);
+  notifTimer = setTimeout(() => n.classList.remove('show'), 3400);
+}
+
+// ════════════════════════════════════════════════════
+//  LEVEL UP
+// ════════════════════════════════════════════════════
+function showLevelUp() {
+  document.getElementById('levelup-text').textContent = 'You reached Level ' + state.level + ' — ' + getTierName(state.level) + '!';
+  document.getElementById('levelup-overlay').classList.add('show');
+}
+function closeLevelUp() {
+  SFX.sfxClick();
+  document.getElementById('levelup-overlay').classList.remove('show');
+  updateHUD(); renderDashboard();
+}
+
+// ════════════════════════════════════════════════════
+//  AUDIO TOGGLE
+// ════════════════════════════════════════════════════
+function toggleMute() {
+  const muted = SFX.toggle();
+  document.getElementById('btn-mute').textContent = muted ? '🔇' : '🎵';
+}
+
+// ════════════════════════════════════════════════════
+//  MODALS
+// ════════════════════════════════════════════════════
+function openAddQuest() { SFX.sfxClick(); document.getElementById('modal-quest').classList.add('show'); }
+function openAddBoss()  { SFX.sfxClick(); document.getElementById('modal-boss').classList.add('show'); }
+function openAddItem()  { SFX.sfxClick(); document.getElementById('modal-item').classList.add('show'); }
+function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+
+function saveQuest() {
+  const name = document.getElementById('q-name').value.trim(); if (!name) return;
+  const icon = document.getElementById('q-icon').value.trim() || '⭐';
+  const xp   = parseInt(document.getElementById('q-xp').value) || 50;
+  const type = document.getElementById('q-type').value;
+  const stat = document.getElementById('q-stat').value;
+  state.quests[type].push({id:Date.now(), name, icon, xp, stat, completed:false});
+  save(); closeModal('modal-quest'); renderQuests(currentQuestTab); SFX.sfxClick();
+}
+function saveBoss() {
+  const name = document.getElementById('b-name').value.trim(); if (!name) return;
+  const icon   = document.getElementById('b-icon').value.trim() || '👹';
+  const hp     = parseInt(document.getElementById('b-hp').value) || 1000;
+  const action = document.getElementById('b-action').value.trim() || 'Take Action';
+  const damage = parseInt(document.getElementById('b-dmg').value) || 100;
+  state.bosses.push({id:Date.now(), name, icon, maxHp:hp, currentHp:hp, action, damage, defeated:false});
+  save(); closeModal('modal-boss'); renderBosses(); SFX.sfxClick();
+}
+function saveItem() {
+  const name = document.getElementById('i-name').value.trim(); if (!name) return;
+  const icon = document.getElementById('i-icon').value.trim() || '🎁';
+  const cost = parseInt(document.getElementById('i-cost').value) || 500;
+  state.inventory.push({id:Date.now(), name, icon, cost, unlocked:false});
+  save(); closeModal('modal-item'); renderInventory(); SFX.sfxClick();
+}
+
+// ════════════════════════════════════════════════════
+//  PARTICLES
+// ════════════════════════════════════════════════════
+(function(){
+  const c = document.getElementById('particles'), ctx = c.getContext('2d');
+  let W, H, pts = [];
+  function resize(){ W = c.width = window.innerWidth; H = c.height = window.innerHeight; }
+  function mkP(){ return {x:Math.random()*W, y:Math.random()*H, r:Math.random()*1.3+.25, dx:(Math.random()-.5)*.22, dy:-Math.random()*.4-.08, a:Math.random()*.35+.08, col:Math.random()>.5?'201,168,76':'124,58,237'}; }
+  resize(); window.addEventListener('resize', resize);
+  for(let i=0;i<70;i++) pts.push(mkP());
+  function tick(){
+    ctx.clearRect(0,0,W,H);
+    pts.forEach((p,i)=>{ p.x+=p.dx; p.y+=p.dy; if(p.y<-5||p.x<-5||p.x>W+5) pts[i]=mkP(); ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fillStyle=`rgba(${p.col},${p.a})`; ctx.fill(); });
+    requestAnimationFrame(tick);
+  }
+  tick();
+})();
+
+// ════════════════════════════════════════════════════
+//  CLOSE MODALS ON BACKDROP CLICK
+// ════════════════════════════════════════════════════
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+  overlay.addEventListener('click', e => { if(e.target === overlay) closeModal(overlay.id); });
+});
+
+// ════════════════════════════════════════════════════
+//  INIT
+// ════════════════════════════════════════════════════
+if (load()) {
+  checkStreak();
+  enterGame();
+  // Auto-start audio on first interaction
+  document.addEventListener('touchstart', () => SFX.start(), {once:true});
+  document.addEventListener('click', () => SFX.start(), {once:true});
+}
+</script>
+</body>
+</html>
